@@ -1,0 +1,35 @@
+name: Publicar portal no GitHub Pages
+
+on:
+  push:
+  workflow_dispatch:
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/configure-pages@v5
+      - name: Preparar portal
+        env:
+          RENDER_API_URL: ${{ vars.RENDER_API_URL }}
+        run: python3 scripts/build_pages.py "${{ runner.temp }}/helpme-pages"
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/helpme-pages
+      - name: Publicar
+        id: deployment
+        uses: actions/deploy-pages@v4
+

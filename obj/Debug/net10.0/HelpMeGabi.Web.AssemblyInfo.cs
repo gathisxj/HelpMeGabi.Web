@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("HelpMeGabi.Web")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+924252d9bd7836b5de8e3615b0f6aa69948e14ae")]
 [assembly: System.Reflection.AssemblyProductAttribute("HelpMeGabi.Web")]
 [assembly: System.Reflection.AssemblyTitleAttribute("HelpMeGabi.Web")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
