@@ -24,7 +24,7 @@ jobs:
       - uses: actions/configure-pages@v5
       - name: Preparar portal
         env:
-          RENDER_API_URL: ${{ vars.RENDER_API_URL }}
+          RENDER_API_URL: ${{ vars.RENDER_API_URL || 'https://helpmegabi-api.onrender.com' }}
         run: python3 scripts/build_pages.py "${{ runner.temp }}/helpme-pages"
       - uses: actions/upload-pages-artifact@v4
         with:
