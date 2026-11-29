@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "pmSKanpEqCM=",
+  "success": true,
+  "projectFilePath": "C:\\ti\\helpme_gabi\\HelpMeGabi.Web\\HelpMeGabi.Web.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\gabriella\\.nuget\\packages\\system.io.hashing\\8.0.0\\system.io.hashing.8.0.0.nupkg.sha512",
+    "C:\\Users\\gabriella\\.nuget\\packages\\yarp.reverseproxy\\2.3.0\\yarp.reverseproxy.2.3.0.nupkg.sha512"
+  ],
+  "logs": []
+}

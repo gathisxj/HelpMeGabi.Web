@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>helpme_gabi | Central de suporte</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./deployment.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="./"><span class="brand-icon" aria-hidden="true">✦</span> helpme_gabi</a>
+    <div class="side-content">
+      <p class="eyebrow">CENTRAL DE SUPORTE</p>
+      <p>Abra e acompanhe seus chamados de TI em um só lugar.</p>
+    </div>
+    <small>helpme_gabi · Suporte técnico</small>
+  </aside>
+  <div class="workspace">
+    <header class="top">
+      <strong id="area-title">Central de suporte</strong>
+      <div class="top-actions">
+        <button type="button" class="quiet" id="theme-toggle" aria-pressed="false">Modo escuro</button>
+        <div id="account" hidden><button type="button" class="quiet profile-button" id="profile-button" aria-label="Editar meu perfil">
+          <span class="avatar" id="account-avatar" aria-hidden="true"></span><span id="account-name"></span>
+        </button><button type="button" class="quiet" id="logout">Sair</button></div>
+      </div>
+    </header>
+    <main>
+      <section class="hero">
+        <p class="eyebrow" id="profile-label">SUPORTE TÉCNICO</p>
+        <h1 id="page-title">Como podemos ajudar?</h1>
+        <p id="page-description">Entre na sua conta para abrir e acompanhar chamados.</p>
+        <button type="button" id="new-ticket" hidden>+ Novo chamado</button>
+      </section>
+      <p id="notice" role="status" hidden></p>
+      <section class="card access" id="access" hidden>
+        <h2 id="access-title">Entrar na sua conta</h2>
+        <form id="credentials">
+          <label>E-mail<input name="email" type="email" autocomplete="username" maxlength="254" placeholder="voce@exemplo.com" required></label>
+          <label>Senha<input name="password" type="password" autocomplete="current-password" maxlength="128" required></label>
+          <p id="password-help" class="hint" hidden>Use pelo menos 10 caracteres com maiúscula, minúscula e número.</p>
+          <label id="display-name-field" hidden>Nome de usuário<input name="displayName" autocomplete="nickname" minlength="2" maxlength="60" disabled></label>
+          <label id="profile-field" hidden>Perfil<select name="profile" disabled><option value="client">Cliente</option><option value="agent">Atendente</option></select></label>
+          <label id="invite-field" hidden>Código de convite<input name="inviteCode" type="password" maxlength="128" autocomplete="off" disabled><small class="hint">Peça o código à equipe de suporte.</small></label>
+          <button id="access-submit">Entrar</button>
+        </form>
+        <button type="button" class="quiet" id="switch-access">Criar uma conta</button>
+      </section>
+      <section id="dashboard" hidden aria-labelledby="ticket-heading">
+        <div class="stats" id="stats"></div>
+        <div class="card tickets">
+          <div class="section-heading"><h2 id="ticket-heading" tabindex="-1">Meus chamados</h2>
+          </div>
+          <div class="ticket-toolbar">
+            <div class="view-modes" id="view-modes" hidden role="group" aria-label="Visualização da fila">
+              <button type="button" id="board-mode" class="quiet" aria-pressed="true">Quadro</button>
+              <button type="button" id="list-mode" class="quiet" aria-pressed="false">Lista</button>
+            </div>
+            <label class="search-field">Buscar<input type="search" id="ticket-search" placeholder="ID, assunto ou solicitante"></label>
+            <label class="filter">Status <select id="filter"><option value="">Todos</option><option>Aberto</option><option>Em atendimento</option><option>Resolvido</option></select></label>
+          </div>
+          <div id="ticket-list"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <button type="button" class="chat-toggle" id="chat-toggle" aria-expanded="false" aria-controls="chat"> <span aria-hidden="true">✦</span> Falar com a Gabi</button>
+  <section class="chat" id="chat" hidden aria-labelledby="chat-title">
+    <header><div><h2 id="chat-title">Gabi</h2><p>Assistente de suporte</p></div><button type="button" class="quiet" id="chat-close" aria-label="Fechar conversa">×</button></header>
+    <div id="messages" role="log" aria-label="Mensagens"></div>
+    <div class="suggestions">
+      <button type="button" class="quiet" id="chat-new-ticket">Abrir chamado</button>
+      <button type="button" class="quiet">Problema de acesso</button>
+      <button type="button" class="quiet">Consultar status</button>
+    </div>
+    <form id="chat-form"><input name="message" aria-label="Mensagem" placeholder="Digite uma mensagem" maxlength="500" required><button>Enviar</button></form>
+  </section>
+  <dialog id="profile-dialog" aria-labelledby="profile-title">
+    <form id="profile-form">
+      <div class="section-heading"><h2 id="profile-title">Meu perfil</h2><button type="button" class="quiet close" aria-label="Fechar perfil">×</button></div>
+      <div class="profile-summary"><span class="avatar avatar-large" id="profile-avatar" aria-hidden="true"></span><p class="hint" id="profile-email"></p></div>
+      <label>Nome de usuário<input name="displayName" autocomplete="nickname" minlength="2" maxlength="60" required></label>
+      <label>Foto de perfil<input type="file" name="photo" accept="image/jpeg,image/png,image/webp" aria-describedby="photo-hint"></label>
+      <p class="hint" id="photo-hint">JPG, PNG ou WebP de até 8 MB. A imagem é redimensionada ao salvar.</p>
+      <label class="checkbox" id="remove-photo-field" hidden><input type="checkbox" name="removePhoto"> Remover foto atual</label>
+      <p class="form-error" role="alert" hidden></p>
+      <button>Salvar perfil</button>
+    </form>
+  </dialog>
+  <dialog id="ticket-dialog" aria-labelledby="dialog-title">
+    <form id="ticket-form">
+      <div class="section-heading"><h2 id="dialog-title">Novo chamado</h2><button type="button" class="quiet close" aria-label="Fechar formulário">×</button></div>
+      <label>Assunto<input name="title" minlength="3" maxlength="120" required autofocus></label>
+      <div class="fields">
+        <label>Categoria<select name="category"><option>Acesso</option><option>Equipamento</option><option>Software</option><option>Rede</option><option selected>Outro</option></select></label>
+        <label>Prioridade<select name="priority"><option>Baixa</option><option selected>Normal</option><option>Alta</option></select></label>
+      </div>
+      <label>Descrição<textarea name="description" minlength="5" maxlength="3000" rows="5" required></textarea></label>
+      <p class="form-error" role="alert" hidden></p>
+      <button>Enviar chamado</button>
+    </form>
+  </dialog>
+  <dialog id="detail-dialog" aria-labelledby="detail-title">
+    <div class="section-heading"><p class="ticket-key" id="detail-key"></p><button type="button" class="quiet close" aria-label="Fechar detalhes">×</button></div>
+    <h2 id="detail-title"></h2>
+    <div class="detail-layout">
+      <section aria-labelledby="description-title">
+        <h3 id="description-title">Descrição</h3>
+        <p id="detail-description"></p>
+        <section class="conversation" aria-labelledby="replies-title">
+          <div class="section-heading"><h3 id="replies-title">Conversa</h3><button type="button" class="quiet" id="refresh-replies">Atualizar</button></div>
+          <p id="reply-state" class="hint" role="status"></p>
+          <ol id="reply-list" aria-label="Respostas do chamado"></ol>
+          <form id="reply-form">
+            <label>Responder<textarea name="message" rows="3" maxlength="2000" placeholder="Escreva sua resposta" required></textarea></label>
+            <p class="form-error" role="alert" hidden></p>
+            <button>Enviar resposta</button>
+          </form>
+        </section>
+      </section>
+      <section class="detail-properties" aria-labelledby="properties-title">
+        <h3 id="properties-title">Detalhes</h3>
+        <dl>
+          <dt>Status</dt><dd><span id="detail-status" class="badge"></span></dd>
+          <dt>Prioridade</dt><dd id="detail-priority"></dd>
+          <dt>Categoria</dt><dd id="detail-category"></dd>
+          <dt>Solicitante</dt><dd id="detail-requester"></dd>
+          <dt>Criado em</dt><dd id="detail-date"></dd>
+        </dl>
+        <form id="status-form"><label>Alterar status<select name="status"><option>Aberto</option><option>Em atendimento</option><option>Resolvido</option></select></label><p class="form-error" role="alert" hidden></p><button>Salvar status</button></form>
+      </section>
+    </div>
+  </dialog>
+</body>
+</html>
+
